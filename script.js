@@ -1,10 +1,12 @@
 const btn = document.getElementById("btn");
 const input = document.getElementById("limit");
 const list = document.getElementById("list");
+const text = document.getElementById("text");
 
 
 async function getPosts(){
-    const url = `jsonplaceholder.typicode.com/posts?_limit=${input.value}`
+    text.textContent = "Loading...";
+    const url = `https://jsonplaceholder.typicode.com/posts?_limit=${input.value}`
     try {
         const response = await fetch(url);
         const json = await response.json();
@@ -13,6 +15,7 @@ async function getPosts(){
     } catch (error) {
         console.log(error)
     }
+    text.textContent = "";
 }
 
 btn.addEventListener("click", getPosts)
@@ -20,7 +23,7 @@ btn.addEventListener("click", getPosts)
 function addPosts(post){
     const element = document.createElement("li");
     element.id = post.id;
-    element.innerHTML = post.title + " " + post.body;
+    element.innerHTML = `<p>${post.title}</p>` + `<p>${post.body}</p>`;
 
     list.append(element);
 }
