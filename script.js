@@ -5,6 +5,7 @@ const text = document.getElementById("text");
 
 
 async function getPosts(){
+    if(list.hasChildNodes) list.innerHTML = "";
     text.textContent = "Loading...";
     const url = `https://jsonplaceholder.typicode.com/posts?_limit=${input.value}`
     try {
@@ -25,5 +26,5 @@ function addPosts(post){
     element.id = post.id;
     element.innerHTML = `<p>${post.title}</p>` + `<p>${post.body}</p>`;
 
-    list.append(element);
+    list.appendChild(element);
 }
